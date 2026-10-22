@@ -86,6 +86,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;color:#7b8291;font-s
 @media(max-width:900px){.navlinks a:not(.nav-cta){display:none}.hero-grid,.intro,.egrid,.cc{grid-template-columns:1fr}.pcard{max-width:500px}.aside{position:static}.sg{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.hero{padding-top:52px}.section{padding:55px 0}.sh{display:block}.grid,.sg,.eg{grid-template-columns:1fr}.clk{flex-direction:column;align-items:flex-start;gap:3px;overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.more{margin:0 0 16px;border-top:1px solid var(--line);padding-top:12px}.more summary{cursor:pointer;font:700 12px "DM Sans",sans-serif;color:var(--bd)}.more dl{margin:12px 0 0;display:grid;grid-template-columns:92px 1fr;gap:9px 14px;font-size:12px;color:#646b7d}.more dt{font:500 10px "DM Mono",monospace;text-transform:uppercase;color:#8990a1;padding-top:2px}.more dd{margin:0}@media(max-width:620px){.more dl{grid-template-columns:1fr;gap:2px}.more dd{margin-bottom:8px}}
 </style></head><body>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="#accueil">KN<span>.</span></a>
 <nav class="navlinks" aria-label="Navigation principale"><a href="#profil">Profil</a><a href="#projets">Projets</a><a href="#experience">Expérience</a><a href="#competences">Compétences</a><a href="#formation">Formation</a><a class="nav-cta" href="#contact">Me contacter ↗</a></nav></div></header>
@@ -120,7 +121,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;color:#7b8291;font-s
 </div></article></div></div></section>
 
 <section class="section psec" id="projets"><div class="wrap">
-<div class="sh"><div><p class="eyebrow">02 / Projets</p><h2>Du modèle au prototype.</h2></div><p>Les six premiers sont mes projets phares ; les suivants complètent le profil.</p></div>
+<div class="sh"><div><p class="eyebrow">02 / Projets</p><h2>Du modèle au prototype.</h2></div><p>Les sept premiers sont mes projets phares ; les suivants complètent le profil.</p></div>
 <div class="filters" role="group" aria-label="Filtrer les projets">
 <button class="filter active" type="button" data-filter="all">Tous</button><button class="filter" type="button" data-filter="ml">Machine Learning</button><button class="filter" type="button" data-filter="ai">IA &amp; LLM</button><button class="filter" type="button" data-filter="vision">Vision</button><button class="filter" type="button" data-filter="math">Modélisation</button><button class="filter" type="button" data-filter="data">Data &amp; BI</button></div>
 <div class="grid">
@@ -130,12 +131,14 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;color:#7b8291;font-s
 <p>Détection et caractérisation des défauts thermiques de panneaux photovoltaïques à partir d'images infrarouges de drone. L'image est traitée comme un champ de température T(x,y) : débruitage (gaussien, diffusion anisotrope, variation totale), détection par gradients, puis comparaison segmentation classique et ML/DL (Random Forest, SVM, autoencodeur, U-Net).</p>
 <p class="m">Chaque anomalie est quantifiée : localisation, surface, température relative, avec un indicateur de sévérité expérimental.</p>
 <p>Objectif : une application de détection automatique, avec un assistant IA qui détaille les anomalies en langage naturel.</p>
+<details class="more"><summary>Détails du projet</summary><dl><dt>Données</dt><dd>PV Thermal Defects Dataset (Zenodo, cinq sources) : images infrarouges, classe unique, boîtes d'annotation au format YOLO.</dd><dt>Plan</dt><dd>Six phases : audit des données, exploration et restauration (CLAHE), baseline mathématique (Sobel, Laplacien, morphologie, seuillage), détection d'objets légère, moteur de caractérisation en JSON, interface Streamlit avec petit modèle de langage local.</dd><dt>Principes</dt><dd>Décisions prises après inspection du jeu de données, partitions sans fuite, reproductibilité. Le modèle de langage explique sans jamais inventer de mesure ni de diagnostic.</dd><dt>Statut</dt><dd>Phase 1 en cours. Premier audit sur 20 images : lecture sans erreur, 19 en 640×640 et 1 en 700×700, sans métadonnées EXIF ni marqueur FLIR/DJI. Aucun résultat de détection à ce stade.</dd></dl></details>
 <div class="tags"><span>Python</span><span>Traitement d'images</span><span>U-Net</span><span>Autoencodeur</span><span>Random Forest / SVM</span></div></div></article>
 
 <article class="project top" data-category="ai"><div class="pt"><span class="pn">02 · PHARE</span><span class="ptype">RAG · Réglementation</span></div><div class="pb">
 <h3>VentiRE — Assistant RAG réglementaire</h3>
 <p>Copilote local pour interroger la réglementation française sur la ventilation : recherche dense + BM25, fusion, reranking et génération par LLM local, avec refus de répondre hors du corpus et traçabilité des sources.</p>
 <p class="m">Évaluation RAGAS : recall &gt; 80 %, precision &gt; 90 %.</p>
+<details class="more"><summary>Détails du projet</summary><dl><dt>Corpus</dt><dd>Réglementation française de la ventilation du bâtiment (RE2020, arrêtés ERP).</dd><dt>Pipeline</dt><dd>Extraction PDF (pymupdf4llm), découpage hybride, embeddings multilingues FastEmbed MiniLM, fusion dense + BM25 (RRF), reranking Cohere, génération par Gemma 3 4B via Ollama, interface Streamlit avec export PDF.</dd><dt>Contrôles</dt><dd>Refus de répondre hors du corpus, sources tracées, évaluation RAGAS : recall &gt; 80 %, precision &gt; 90 %.</dd><dt>Retours</dt><dd>Cinq bugs identifiés en conditions réelles et corrigés. Les MetadataFilters de LlamaIndex étant incompatibles avec le VectorStore JSON local, le filtrage sémantique est délégué au reranking.</dd></dl></details>
 <div class="tags"><span>LlamaIndex</span><span>Ollama</span><span>Gemma 3</span><span>BM25</span><span>Cohere Rerank</span><span>Streamlit</span></div>
 <div class="pl2"><a href="https://github.com/Dave-kossi/VentiRE-RAG" target="_blank" rel="noopener noreferrer">Voir le code ↗</a></div></div></article>
 
@@ -143,6 +146,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;color:#7b8291;font-s
 <h3>PINNs pour le système de Lorenz</h3>
 <p>Réseaux de neurones informés par la physique pour approximer un système chaotique. Comparaison d'un réseau standard avec des Fourier Features, validée contre une solution RK45, avec observations partielles X/Y/Z.</p>
 <p class="m">Erreur relative L2 : 0,1052 → 0,0609 (−42 %) avec Fourier Features.</p>
+<details class="more"><summary>Détails du projet</summary><dl><dt>Cadre</dt><dd>Projet de recherche du M2, encadré par le Pr. Cornel Marius Murea (UHA).</dd><dt>Modèle</dt><dd>MLP de 4 couches cachées de 256 neurones (tanh) ; Fourier Features aux fréquences 1, 2, 4, 8, 16, 32 pour réduire le biais spectral.</dd><dt>Données</dt><dd>500 points de référence RK45 et 1 000 points de collocation pour les résidus de l'EDO.</dd><dt>Entraînement</dt><dd>Pré-entraînement supervisé, introduction progressive des contraintes physiques, puis raffinement L-BFGS.</dd><dt>Résultats</dt><dd>Problème direct : 0,105 → 0,061 (−42 %). Problèmes inverses à observation partielle : Z 0,235 → 0,206, Y 0,251 → 0,197, X 0,277 → 0,215.</dd><dt>Limites</dt><dd>La variable y est la plus informative ; l'observabilité partielle reste la limite principale des problèmes inverses.</dd></dl></details>
 <div class="tags"><span>PyTorch</span><span>PINNs</span><span>Fourier Features</span><span>RK45</span><span>L-BFGS</span></div>
 <div class="pl2"><a href="https://github.com/Dave-kossi/PINNs-for-chaotic-system" target="_blank" rel="noopener noreferrer">Voir le code ↗</a></div></div></article>
 
@@ -150,38 +154,51 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;color:#7b8291;font-s
 <h3>Détection de fraude bancaire</h3>
 <p>Comparaison de modèles supervisés sur 50 000 transactions très déséquilibrées. L'accuracy seule étant trompeuse, l'évaluation porte sur le compromis précision / rappel.</p>
 <p class="m">LightGBM : F1 0,764 · précision 0,997 · rappel 0,620 · AUC 0,804.</p>
+<details class="more"><summary>Détails du projet</summary><dl><dt>Lecture</dt><dd>Précision 0,997 : presque toutes les alertes sont de vraies fraudes. Rappel 0,620 : environ 62 % des fraudes sont détectées, soit près de 38 % manquées.</dd><dt>Enjeu</dt><dd>Choisir le seuil revient à arbitrer entre fausses alertes et fraudes manquées, d'où l'évaluation par F1 et AUC plutôt que par l'accuracy.</dd></dl></details>
 <div class="tags"><span>Python</span><span>LightGBM</span><span>Scikit-learn</span><span>Données déséquilibrées</span></div>
 <div class="pl2"><a href="https://github.com/Dave-kossi/bank-transaction-fraud-detection" target="_blank" rel="noopener noreferrer">Voir le code ↗</a></div></div></article>
 
 <article class="project top" data-category="ml data"><div class="pt"><span class="pn">05 · PHARE</span><span class="ptype">Industrie · Fiabilité</span></div><div class="pb">
 <h3>Maintenance prédictive &amp; analyse de survie</h3>
 <p>Estimation de la durée de vie des équipements et de la durée de vie résiduelle (RUL) avec Kaplan–Meier, pour passer d'une maintenance corrective à une surveillance qui anticipe les défaillances. Tableau de bord interactif.</p>
+<details class="more"><summary>Détails du projet</summary><dl><dt>Données</dt><dd>Microsoft Azure Predictive Maintenance Dataset (Kaggle).</dd><dt>Méthode</dt><dd>Kaplan-Meier (lifelines) pour la durée de vie résiduelle par machine et par modèle ; Random Forest de régression pour prédire cette durée.</dd><dt>Application</dt><dd>Tableau de bord Streamlit : impact financier (ROI), planning des interventions en vue Gantt, export CSV et rapport.</dd></dl></details>
 <div class="tags"><span>Lifelines</span><span>Kaplan–Meier</span><span>Plotly</span><span>Streamlit</span></div>
 <div class="pl2"><a href="https://predictive-maintenance-in-industry-ci7wzatf9nlcghomctgbtx.streamlit.app/" target="_blank" rel="noopener noreferrer">Voir la démo ↗</a><a href="https://github.com/Dave-kossi/Predictive-Maintenance-in-industry" target="_blank" rel="noopener noreferrer">Voir le code ↗</a></div></div></article>
 
 <article class="project top" data-category="ai"><div class="pt"><span class="pn">06 · PHARE</span><span class="ptype">ML Engineering · LLM</span></div><div class="pb">
 <h3>MatchCraft AI — Pipeline LLM multi-étapes</h3>
 <p>Veille d'offres et génération de lettres personnalisées. Le pipeline sépare extraction, rédaction et auto-critique avec régénération conditionnelle, et ancre la rédaction dans les documents réels du candidat. Le LLM intervient dans des étapes pilotées par du code déterministe.</p>
+<details class="more"><summary>Détails du projet</summary><dl><dt>Collecte</dt><dd>Offres via JobSpy (LinkedIn, Indeed, Google) et API Welcome to the Jungle ; API carrières de grands employeurs ; résumé des dépôts GitHub publics du candidat.</dd><dt>Pipeline</dt><dd>Quatre étapes : matching (enjeux de l'entreprise, choix de 2 projets pertinents), rédaction ciblée avec liste de formules génériques interdites, auto-critique notée sur 10 avec régénération si le score est inférieur à 7. Appels Groq centralisés avec reprise sur erreur.</dd><dt>Exécution</dt><dd>Planification par GitHub Actions, interface Streamlit.</dd><dt>Limites</dt><dd>Pipeline séquentiel, pas un agent autonome. Les sources de collecte restent fragiles (LinkedIn depuis des IP cloud, API WTTJ instable).</dd></dl></details>
 <div class="tags"><span>Python</span><span>Groq</span><span>Streamlit</span><span>GitHub Actions</span></div>
 <div class="pl2"><a href="https://matchcraft-ai-njdxydjfqfzph6sbfdweru.streamlit.app/" target="_blank" rel="noopener noreferrer">Voir la démo ↗</a><a href="https://github.com/Dave-kossi/Job_Agent" target="_blank" rel="noopener noreferrer">Voir le code ↗</a></div></div></article>
 
-<article class="project" data-category="math ml"><div class="pt"><span class="pn">07</span><span class="ptype">GPU · Optimisation</span></div><div class="pb"><span class="status">Projet académique</span>
+<article class="project top" data-category="ai"><div class="pt"><span class="pn">07 · PHARE</span><span class="ptype">NLP · Maintenance</span></div><div class="pb"><span class="status">Projet personnel en cours · fin nov. 2026</span>
+<h3>MaintAI — Extraction d'information sur comptes rendus de maintenance</h3>
+<p>Projet personnel que j'ai proposé à trois camarades de promotion et que je pilote : transformer des comptes rendus de maintenance industrielle en données structurées JSON (équipement, symptômes, actions, résultat), la cause confirmée restant vide quand le texte ne la démontre pas.</p>
+<p class="m">Validation humaine avant export CSV / JSON.</p>
+<details class="more"><summary>Détails du projet</summary><dl><dt>Comparaison</dt><dd>Trois configurations d'un petit LLM sur le même jeu de test : sans fine-tuning, LoRA et QLoRA.</dd><dt>Mesures</dt><dd>Précision, rappel, F1, JSON valide, informations inventées, latence, mémoire GPU.</dd><dt>Corpus</dt><dd>MaintIE (1 076 textes finement annotés, environ 7 000 annotés grossièrement) et MaintNorm (12 000 textes, en anglais) ; outil de référence : NIST Nestor.</dd><dt>Statut</dt><dd>Plan de 12 semaines, aucun résultat chiffré à ce stade : ils seront ajoutés après les expériences.</dd></dl></details>
+<div class="tags"><span>Python</span><span>Hugging Face PEFT</span><span>LoRA / QLoRA</span><span>bitsandbytes</span><span>Streamlit</span><span>SQLite</span></div></div></article>
+
+<article class="project" data-category="math ml"><div class="pt"><span class="pn">08</span><span class="ptype">GPU · Optimisation</span></div><div class="pb"><span class="status">Projet académique</span>
 <h3>PSO &amp; Differential Evolution sur GPU</h3>
 <p>Implémentation C++/CUDA massivement parallèle de PSO et DE, testée sur des fonctions benchmark (Rastrigin, Rosenbrock, Griewank, Sphere).</p>
+<details class="more"><summary>Détails du projet</summary><dl><dt>Cadre</dt><dd>Cours « Massively Parallel PSO and DE algorithms » (Pr. Lhassane Idoumghar), projet en binôme : j'en suis chef de projet et développeur GPU/C++.</dd><dt>Mission</dt><dd>Transformer un PSO CUDA fourni en Differential Evolution DE/rand/1/bin, d'après Qin et al. (cudaDEi).</dd><dt>Protocole</dt><dd>Population 50/100/500, dimension 10/50/100, MaxFEs = 10⁴ × dimension, 10 runs, 4 fonctions benchmark.</dd><dt>Statut</dt><dd>DE séquentiel CPU et DE CUDA de base validés sur GPU Kaggle ; quatre modes (cpu, gpu, gpu-fused, gpu-opt). Corrections des benchmarks et comparaison statistique en cours, livrables fin octobre 2026.</dd></dl></details>
 <div class="tags"><span>C++</span><span>CUDA</span><span>Optimisation</span></div></div></article>
 
-<article class="project" data-category="data ai"><div class="pt"><span class="pn">08</span><span class="ptype">Data Quality</span></div><div class="pb">
+<article class="project" data-category="data ai"><div class="pt"><span class="pn">09</span><span class="ptype">Data Quality</span></div><div class="pb">
 <h3>Axiom — Audit et nettoyage de données</h3>
 <p>Profiling, détection d'anomalies et nettoyage, avec un assistant IA contextuel pour orienter les étapes de préparation.</p>
+<details class="more"><summary>Détails du projet</summary><dl><dt>Entrées</dt><dd>CSV, XLSX, JSON, Parquet, TXT jusqu'à 500 Mo.</dd><dt>Profilage</dt><dd>Type des colonnes, domaine métier détecté par mots-clés, score de qualité fondé sur le taux de valeurs manquantes.</dd><dt>Nettoyage</dt><dd>Pipeline configurable : doublons, noms de colonnes, texte, conversion de types, valeurs manquantes (médiane/mode), plafonnement des outliers (IQR), colonnes à faible variance, optimisation mémoire. Rapports avant/après (ydata-profiling) et export.</dd><dt>Assistant</dt><dd>Llama 3.2 3B via OpenRouter, prompt adapté au type de données, réponse en trois blocs : identification métier, analyse technique, recommandation d'audit.</dd></dl></details>
 <div class="tags"><span>Pandas</span><span>ydata-profiling</span><span>Streamlit</span><span>Llama 3.2</span></div>
 <div class="pl2"><a href="https://data-quality-audit-and-cleaning-pipeline-btijscehnpfxa8grjj2ui.streamlit.app/" target="_blank" rel="noopener noreferrer">Voir la démo ↗</a><a href="https://github.com/Dave-kossi/Data-Quality-Audit-and-Cleaning-Pipeline-App" target="_blank" rel="noopener noreferrer">Voir le code ↗</a></div></div></article>
 
-<article class="project" data-category="data"><div class="pt"><span class="pn">09</span><span class="ptype">Énergie · BI</span></div><div class="pb">
+<article class="project" data-category="data"><div class="pt"><span class="pn">10</span><span class="ptype">Énergie · BI</span></div><div class="pb">
 <h3>Analyse du système électrique français</h3>
 <p>Dashboard sur la production, la consommation, les échanges, les émissions de CO₂ et les écarts entre prévisions et données observées (MAE / RMSE).</p>
+<details class="more"><summary>Détails du projet</summary><dl><dt>Source</dt><dd>API éCO2mix (ODRÉ), migrée depuis un CSV statique.</dd><dt>Prévision</dt><dd>Gradient boosting quantile (LightGBM) à J+1, avec backtest et détection d'anomalies.</dd></dl></details>
 <div class="tags"><span>Pandas</span><span>Plotly</span><span>Streamlit</span><span>Données RTE</span></div></div></article>
 
-<article class="project" data-category="data"><div class="pt"><span class="pn">10</span><span class="ptype">Temps réel · Séries temporelles</span></div><div class="pb">
+<article class="project" data-category="data"><div class="pt"><span class="pn">11</span><span class="ptype">Temps réel · Séries temporelles</span></div><div class="pb">
 <h3>VeloTrack — Vélostations de Mulhouse</h3>
 <p>Collecte horodatée de 60 stations via l'API GBFS, pour constituer un historique exploitable et préparer un modèle de prévision de disponibilité.</p>
 <div class="tags"><span>Python</span><span>API GBFS</span><span>Plotly</span><span>Streamlit</span></div>
