@@ -7,7 +7,8 @@ Source of <https://dave-kossi.github.io/kossi-NOUMAGNO/>. Static site: no framew
 | `index.html` | All the text and the charts (inline SVG) |
 | `assets/css/style.css` | Layout, colours and type |
 | `assets/js/main.js` | Menu, project filter, image viewer, Lorenz simulation |
-| `assets/img/` | Project figures and portrait |
+| `photo.jpg` | Portrait, at the root of the repository (initials are shown if it is missing) |
+| `assets/img/` | Project figures |
 | `assets/fonts/` | DM Sans and Space Grotesk (SIL Open Font License) |
 
 Preview locally with `python -m http.server`, then open <http://localhost:8000>.
